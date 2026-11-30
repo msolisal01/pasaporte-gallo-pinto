@@ -5,8 +5,8 @@ visitar para completar su pasaporte.
 
 ## Enlaces
 
-- **Sitio publicado (GitHub Pages):** https://MI-USUARIO.github.io/pasaporte-gallo-pinto/
-- **Repositorio:** https://github.com/TU-USUARIO/pasaporte-gallo-pinto
+- **Sitio publicado (GitHub Pages):** https://msolisal01.github.io/pasaporte-gallo-pinto/
+- **Repositorio:** https://github.com/msolisal01/pasaporte-gallo-pinto
 
 ## Funcionamiento de la App
 
