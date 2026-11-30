@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pasaporte Gallo Pinto</title>
+  <link rel="stylesheet" href="css/estilos.css">
+  <script src="js/storage.js" defer></script>
+  <script src="js/api.js" defer></script>
+  <script src="js/ui.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<!-- Uso de IA: por medio de la inteligencia artificial obtuve una buena guía para crear y organizar 
+el código de todos los archivos (html, css, js y README.md), además de la confirmación del funcionamiento
+esperado tanto en general como de cada archivo, según lo solicitado en el enunciado.-->
+<body>
+  <header class="encabezado">
+    <h1>¿De qué trata esta app web?</h1>
+    <p>Es sobre el personaje Trueno que se propuso comer en distintas sodas de las 7 provincias  
+    de Costa Rica. Sin embargo, quiere registrar lo realizado en cada local, ya que calcula terminar
+    hasta el 2031, por lo que la clasificación sería por el nombre del sitio, nombre del plato que pidió, 
+    su calificación, el nombre de la persona que lo acompañó y la cantidad de provincias que le faltan 
+    visitar para completar su pasaporte.</p>
+  </header>
+
+  <main>
+    <section class="panel" id="registro" aria-labelledby="titulo-registro">
+      <h2 id="titulo-registro">Registrar visita</h2>
+
+      <form id="form-visita" class="formulario" novalidate>
+        <div class="campo">
+          <label for="soda">Nombre de la soda</label>
+          <input class="control" type="text" id="soda" name="soda" placeholder="Ej. Soda Doña Ana" aria-describedby="error-soda">
+          <p class="error" id="error-soda"></p>
+        </div>
+
+        <div class="campo">
+          <label for="provincia">Provincia</label>
+          <select class="control" id="provincia" name="provincia" aria-describedby="error-provincia">
+            <option value="">Elegí una provincia</option>
+            <option value="San José">San José</option>
+            <option value="Alajuela">Alajuela</option>
+            <option value="Cartago">Cartago</option>
+            <option value="Heredia">Heredia</option>
+            <option value="Guanacaste">Guanacaste</option>
+            <option value="Puntarenas">Puntarenas</option>
+            <option value="Limón">Limón</option>
+          </select>
+          <p class="error" id="error-provincia"></p>
+        </div>
+
+        <div class="campo">
+          <label for="plato">Plato pedido</label>
+          <input class="control" type="text" id="plato" name="plato" placeholder="Ej. Casado con pescado" aria-describedby="error-plato">
+          <p class="error" id="error-plato"></p>
+        </div>
+
+        <div class="campo">
+          <label for="calificacion">Calificación (1-5 estrellas)</label>
+          <input class="control" type="number" id="calificacion" name="calificacion" min="1" max="5" aria-describedby="error-calificacion">
+          <p class="error" id="error-calificacion"></p>
+        </div>
+
+        <div class="campo">
+          <label for="fecha">Fecha de la visita</label>
+          <input class="control" type="date" id="fecha" name="fecha" aria-describedby="error-fecha">
+          <p class="error" id="error-fecha"></p>
+        </div>
+
+        <div class="campo">
+          <label for="compa">Compa de viaje</label>
+          <select class="control" id="compa" name="compa" disabled aria-describedby="mensaje-compas">
+            <option value="">Cargando compas...</option>
+          </select>
+          <p class="error" id="mensaje-compas" aria-live="polite" hidden></p>
+        </div>
+
+        <div class="campo campo-check">
+          <input type="checkbox" id="volveria" name="volveria">
+          <label for="volveria">¿Volvería?</label>
+        </div>
+
+        <button type="submit" class="boton">Registrar visita</button>
+        <p class="estado" id="estado-registro" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section class="panel" id="pasaporte" aria-labelledby="titulo-pasaporte">
+      <h2 id="titulo-pasaporte">Mi pasaporte</h2>
+
+      <ul class="resumen" aria-live="polite">
+        <li class="dato">
+          <span class="dato-valor" id="resumen-total">0</span>
+          <span class="dato-etiqueta">Sodas visitadas</span>
+        </li>
+        <li class="dato">
+          <span class="dato-valor" id="resumen-promedio">-</span>
+          <span class="dato-etiqueta">Calificación promedio</span>
+        </li>
+        <li class="dato">
+          <span class="dato-valor" id="resumen-provincias">0 de 7</span>
+          <span class="dato-etiqueta">Provincias selladas</span>
+        </li>
+      </ul>
+
+      <p class="completo" id="mensaje-completo" hidden>¡Pasaporte completo!</p>
+
+      <div class="filtro">
+        <label for="filtro-provincia">Filtrar por provincia</label>
+        <select class="control" id="filtro-provincia" name="filtro-provincia">
+          <option value="todas">Todas</option>
+          <option value="San José">San José</option>
+          <option value="Alajuela">Alajuela</option>
+          <option value="Cartago">Cartago</option>
+          <option value="Heredia">Heredia</option>
+          <option value="Guanacaste">Guanacaste</option>
+          <option value="Puntarenas">Puntarenas</option>
+          <option value="Limón">Limón</option>
+        </select>
+      </div>
+
+      <p class="vacio" id="mensaje-vacio" hidden></p>
+      <div class="lista-tarjetas" id="lista-visitas"></div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <p>&copy; Mariana Solís, 2026.</p>
+  </footer>
+</body>
+</html>
